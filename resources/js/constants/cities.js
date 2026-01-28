@@ -1,0 +1,16 @@
+export const SYRIAN_CITIES = [
+    { value: 'Damascus', label: 'Damascus', labelAr: 'دمشق' },
+    { value: 'Aleppo', label: 'Aleppo', labelAr: 'حلب' },
+    { value: 'Homs', label: 'Homs', labelAr: 'حمص' },
+    { value: 'Hama', label: 'Hama', labelAr: 'حماة' },
+    { value: 'Latakia', label: 'Latakia', labelAr: 'اللاذقية' },
+    { value: 'Tartus', label: 'Tartus', labelAr: 'طرطوس' },
+    { value: 'Idlib', label: 'Idlib', labelAr: 'إدلب' },
+    { value: 'Daraa', label: 'Daraa', labelAr: 'درعا' },
+    { value: 'As-Suwayda', label: 'As-Suwayda', labelAr: 'السويداء' },
+    { value: 'Deir ez-Zor', label: 'Deir ez-Zor', labelAr: 'دير الزور' },
+    { value: 'Al-Hasakah', label: 'Al-Hasakah', labelAr: 'الحسكة' },
+    { value: 'Ar-Raqqa', label: 'Ar-Raqqa', labelAr: 'الرقة' },
+    { value: 'Quneitra', label: 'Quneitra', labelAr: 'القنيطرة' },
+    { value: 'Rif Dimashq', label: 'Rif Dimashq', labelAr: 'ريف دمشق' },
+];

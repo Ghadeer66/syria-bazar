@@ -1,0 +1,11 @@
+{
+    "name": "Categories",
+    "alias": "categories",
+    "description": "Categories module for product categorization",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Categories\\Providers\\CategoriesServiceProvider"
+    ],
+    "files": []
+}
