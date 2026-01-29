@@ -92,20 +92,30 @@
                 <input
                   v-model.number="filters.min_price"
                   type="number"
-                  :placeholder="translations.min"
-                  class="w-16 py-1.5 bg-transparent border-none focus:ring-0 text-sm p-0 placeholder-gray-400 font-medium"
+                  :placeholder="translations.min_price_placeholder || translations.min"
+                  class="w-36 py-1.5 bg-transparent border-none focus:ring-0 text-sm p-0 placeholder-gray-400 font-medium"
                 />
                 <span class="text-gray-300">-</span>
                 <input
                   v-model.number="filters.max_price"
                   type="number"
-                  :placeholder="translations.max"
-                  class="w-16 py-1.5 bg-transparent border-none focus:ring-0 text-sm p-0 placeholder-gray-400 font-medium"
+                  :placeholder="translations.max_price_placeholder || translations.max"
+                  class="w-36 py-1.5 bg-transparent border-none focus:ring-0 text-sm p-0 placeholder-gray-400 font-medium"
                 />
                 <button @click="applyFilters" class="ml-1 p-1.5 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors shadow-sm">
                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                 </button>
               </div>
+
+              <!-- Clear Preferences Button -->
+              <button 
+                v-if="hasActiveFilters"
+                @click="resetFilters"
+                class="px-4 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-xl font-medium text-sm transition-colors flex items-center gap-2"
+              >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  {{ translations.clear_preferences }}
+              </button>
           </div>
 
           <!-- Sort -->
@@ -315,7 +325,11 @@ const featuredProducts = computed(() => {
 });
 
 const goToSellerRegister = () => {
-  router.push('/seller/register');
+  if (authStore.isLoggedIn) {
+    router.push('/my-products');
+  } else {
+    router.push('/register'); // Redirect to general register or seller register if specific page exists
+  }
 };
 
 const fetchCategories = async () => {
@@ -346,6 +360,16 @@ const fetchProducts = async () => {
   }
 };
 
+
+const hasActiveFilters = computed(() => {
+    return filters.value.category_id || 
+           filters.value.city || 
+           filters.value.condition || 
+           filters.value.min_price || 
+           filters.value.max_price || 
+           filters.value.search;
+});
+
 const applyFilters = () => {
   const query = {};
   if (filters.value.category_id) query.category_id = filters.value.category_id;
@@ -358,9 +382,22 @@ const applyFilters = () => {
 
   router.push({ query });
   fetchProducts();
+  scrollToProducts();
 };
 
-// ... (applyFilters above)
+const resetFilters = () => {
+    filters.value = {
+        category_id: '',
+        city: '',
+        condition: '',
+        min_price: null,
+        max_price: null,
+        search: '',
+        sort_by: 'created_at',
+        sort_order: 'desc',
+    };
+    applyFilters();
+};
 
 const filterCategory = (categoryId) => {
   filters.value.category_id = categoryId;
@@ -368,14 +405,10 @@ const filterCategory = (categoryId) => {
   scrollToProducts();
 };
 
-const filterCondition = (condition) => {
-  filters.value.condition = condition;
-  applyFilters();
-  scrollToProducts();
-};
-
 const scrollToProducts = () => {
-  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+  }, 100);
 };
 
 const viewProduct = (id) => {

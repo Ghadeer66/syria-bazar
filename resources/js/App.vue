@@ -9,6 +9,16 @@
             <img :src="'/images/logo.png'" alt="Bazar Logo" class="h-16 w-auto rounded-xl shadow-md object-contain border border-neutral-brown/10">
           </router-link>
 
+          <!-- Desktop Site Navigation -->
+          <div class="hidden md:flex items-center gap-6 mx-6 rtl:space-x-reverse">
+             <router-link to="/about" class="text-neutral-gray hover:text-primary transition font-bold text-sm uppercase tracking-wide">
+               {{ translations.about_us }}
+             </router-link>
+             <router-link to="/contact" class="text-neutral-gray hover:text-primary transition font-bold text-sm uppercase tracking-wide">
+               {{ translations.contact_us }}
+             </router-link>
+          </div>
+
           <!-- Search Bar -->
           <div class="hidden md:flex flex-1 max-w-xl mx-8">
             <div class="relative w-full">
@@ -59,11 +69,11 @@
             ]"
           >
             <div class="flex flex-col h-full pt-28 px-8 md:p-0 md:flex-row md:items-center gap-6 rtl:space-x-reverse">
-                <!-- Global Links -->
-                 <router-link to="/about" @click="isMenuOpen = false" class="text-neutral-gray hover:text-primary transition font-bold px-4 py-2 border-b md:border-none border-neutral-light">
+                <!-- Global Links (Mobile Only) -->
+                 <router-link to="/about" @click="isMenuOpen = false" class="md:hidden text-neutral-gray hover:text-primary transition font-bold px-4 py-2 border-b border-neutral-light">
                    {{ translations.about_us }}
                  </router-link>
-                 <router-link to="/contact" @click="isMenuOpen = false" class="text-neutral-gray hover:text-primary transition font-bold px-4 py-2 border-b md:border-none border-neutral-light">
+                 <router-link to="/contact" @click="isMenuOpen = false" class="md:hidden text-neutral-gray hover:text-primary transition font-bold px-4 py-2 border-b border-neutral-light">
                    {{ translations.contact_us }}
                  </router-link>
 
@@ -208,6 +218,28 @@
     </footer>
   </div>
   <ChatBot />
+  
+  <!-- Scroll to Top Button -->
+  <transition
+    enter-active-class="transition duration-300 ease-out"
+    enter-from-class="translate-y-10 opacity-0"
+    enter-to-class="translate-y-0 opacity-100"
+    leave-active-class="transition duration-300 ease-in"
+    leave-from-class="translate-y-0 opacity-100"
+    leave-to-class="translate-y-10 opacity-0"
+  >
+    <button
+      v-if="showScrollTop"
+      @click="scrollToTop"
+      class="fixed bottom-6 md:bottom-8 z-40 p-3 rounded-full bg-primary text-white shadow-lg hover:shadow-primary/50 hover:-translate-y-1 transition-all duration-300 group border border-white/20 backdrop-blur-sm"
+      :class="currentLocale === 'ar' ? 'right-6 md:right-8' : 'left-6 md:left-8'"
+      aria-label="Scroll to top"
+    >
+      <svg class="w-6 h-6 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+      </svg>
+    </button>
+  </transition>
 </template>
 
 <script setup>
@@ -225,6 +257,7 @@ const messagesStore = useMessagesStore();
 const searchQuery = ref('');
 const isMenuOpen = ref(false);
 const isProfileOpen = ref(false);
+const showScrollTop = ref(false);
 const currentLocale = ref('en');
 const translations = window.translations;
 let messagePollingInterval = null;
@@ -247,13 +280,16 @@ onMounted(async () => {
               messagesStore.fetchUnreadCount();
           }
       }, 30000);
+
   }
   document.addEventListener('click', handleClickOutside);
+  window.addEventListener('scroll', handleScroll);
 });
 
 onUnmounted(() => {
     if (messagePollingInterval) clearInterval(messagePollingInterval);
     document.removeEventListener('click', handleClickOutside);
+    window.removeEventListener('scroll', handleScroll);
 });
 
 const profileDropdownRef = ref(null);
@@ -278,5 +314,13 @@ const handleLogout = async () => {
 const switchLang = () => {
   const newLang = currentLocale.value === 'ar' ? 'en' : 'ar';
   window.location.href = `/lang/${newLang}`;
+};
+
+const handleScroll = () => {
+  showScrollTop.value = window.scrollY > 300;
+};
+
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 </script>

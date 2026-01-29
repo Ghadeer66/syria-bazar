@@ -270,4 +270,7 @@ return [
     'newsletter_subtitle' => 'احصل على آخر التحديثات والعروض والخصومات الخاصة مباشرة في صندوق الوارد الخاص بك.',
     'email_placeholder' => 'أدخل عنوان بريدك الإلكتروني',
     'view_all' => 'عرض الكل',
+    'clear_preferences' => 'مسح التفضيلات',
+    'min_price_placeholder' => 'السعر الأدنى (مثل 100)',
+    'max_price_placeholder' => 'السعر الأعلى (مثل 5000)',
 ];

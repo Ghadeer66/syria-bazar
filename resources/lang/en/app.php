@@ -234,6 +234,9 @@ return [
     'subscribe' => 'Subscribe',
     'email_placeholder' => 'Enter your email address',
     'view_all' => 'View All',
+    'clear_preferences' => 'Clear Preferences',
+    'min_price_placeholder' => 'Min Price (e.g. 100)',
+    'max_price_placeholder' => 'Max Price (e.g. 5000)',
     // Wallet translations
     'transactions' => 'Transactions',
     'no_transactions_yet' => 'No transactions yet',
